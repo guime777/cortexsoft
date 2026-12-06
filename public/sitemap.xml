@@ -2,8 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://cortexsoft.com.br/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cortexsoft.com.br/politica-de-privacidade.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://cortexsoft.com.br/termos-de-uso.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://cortexsoft.com.br/politica-de-cancelamento-e-reembolso.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

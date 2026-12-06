@@ -1,14 +1,38 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PXMLMCMS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta name="msvalidate.01" content="19C85D4240592070FC7668A0B78A13B7" />
     <meta charset="UTF-8" />
+    <meta name="msvalidate.01" content="19C85D4240592070FC7668A0B78A13B7" />
+    <script>
+      let analyticsConsentIsValid = false;
+      try {
+        const stored = localStorage.getItem('cortexsoft-cookie-consent-v1');
+        const preference = stored ? JSON.parse(stored) : null;
+        analyticsConsentIsValid = Boolean(
+          preference
+          && preference.analytics === true
+          && Number.isFinite(preference.expiresAt)
+          && preference.expiresAt > Date.now()
+        );
+      } catch (error) {
+        console.error('Não foi possível verificar a preferência de analytics.', error);
+      }
+
+      if (!analyticsConsentIsValid) {
+        document.cookie.split(';').forEach((cookie) => {
+          const name = cookie.split('=')[0].trim();
+          if (!/^_ga(?:_|$)/.test(name)) return;
+
+          document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax`;
+          if (
+            location.hostname === 'cortexsoft.com.br'
+            || location.hostname.endsWith('.cortexsoft.com.br')
+          ) {
+            document.cookie = `${name}=; Max-Age=0; Domain=.cortexsoft.com.br; Path=/; SameSite=Lax`;
+          }
+        });
+      }
+    </script>
     <link rel="icon" type="image/png" href="/logo-cortex-mark.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#05080f" />

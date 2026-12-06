@@ -1973,12 +1973,20 @@ input:focus-visible {
   letter-spacing: 0.12em;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-links__button {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
   color: #a4b0bf;
   font-size: 11px;
+}
+
+.footer-links__button {
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
 }
 
 .footer-contact__link {
@@ -2047,6 +2055,7 @@ input:focus-visible {
 @media (hover: hover) and (pointer: fine) {
   .site-nav a:hover,
   .footer-links a:hover,
+  .footer-links__button:hover,
   .footer-bottom a:hover,
   .text-link:hover {
     color: var(--cyan);
@@ -2802,6 +2811,7 @@ input:focus-visible {
   .solution-option,
   .site-nav a,
   .footer-links a,
+  .footer-links__button,
   .footer-bottom a,
   .text-link,
   .text-link svg {

@@ -9,6 +9,7 @@ import {
   MessageCircle,
   Zap,
 } from 'lucide-react';
+import CookieConsent from './CookieConsent.jsx';
 import './App.css';
 
 const WHATSAPP_NUMBER = '5561995568526';
@@ -493,6 +494,9 @@ function App() {
   const [activeSolution, setActiveSolution] = useState(solutions[0].id);
   const [activeProfile, setActiveProfile] = useState(previewProfiles[0].value);
   const [openQuestion, setOpenQuestion] = useState(0);
+  const [cookiePreferencesOpen, setCookiePreferencesOpen] = useState(
+    () => new URLSearchParams(window.location.search).get('cookies') === '1',
+  );
 
   const currentSolution = solutions.find((solution) => solution.id === activeSolution);
   const currentProfile = previewProfiles.find((profile) => profile.value === activeProfile);
@@ -812,6 +816,17 @@ function App() {
               <a href="#simulador">Simulador</a>
               <a href="#processo">Como funciona</a>
               <a href="#duvidas">Dúvidas</a>
+              <span className="footer-links__heading">LEGAL</span>
+              <a href="/politica-de-privacidade.html">Privacidade e cookies</a>
+              <a href="/termos-de-uso.html">Termos de uso</a>
+              <a href="/politica-de-cancelamento-e-reembolso.html">Cancelamento e reembolso</a>
+              <button
+                className="footer-links__button"
+                type="button"
+                onClick={() => setCookiePreferencesOpen(true)}
+              >
+                Preferências de cookies
+              </button>
             </div>
             <div className="footer-contact">
               <span>CONVERSE COM A CORTEX</span>
@@ -820,6 +835,9 @@ function App() {
                 +55 (61) 99556-8526
                 <ArrowUpRight aria-hidden="true" />
               </WhatsAppLink>
+              <a className="footer-contact__link footer-contact__email" href="mailto:cortexsoft.br@gmail.com">
+                cortexsoft.br@gmail.com
+              </a>
               <span className="footer-contact__location"><MapPin aria-hidden="true" /> Brasília-DF, Brasil</span>
             </div>
           </div>
@@ -830,6 +848,10 @@ function App() {
           </div>
         </div>
       </footer>
+      <CookieConsent
+        forceOpen={cookiePreferencesOpen}
+        onClose={() => setCookiePreferencesOpen(false)}
+      />
     </div>
   );
 }
