@@ -817,7 +817,7 @@ input:focus-visible {
   padding: 4px 8px;
   border-radius: 4px;
   background: #d9dddf;
-  color: #697784;
+  color: #53616b;
   font-size: 8px;
   text-align: center;
   text-overflow: ellipsis;
@@ -863,7 +863,7 @@ input:focus-visible {
 }
 
 .local-page__menu {
-  color: #65717a;
+  color: #58656f;
   font-size: 7px;
 }
 
@@ -911,7 +911,7 @@ input:focus-visible {
 .local-page__copy p {
   max-width: 240px;
   margin: 11px 0 15px;
-  color: #65727a;
+  color: #58656f;
   font-size: 8px;
   line-height: 1.6;
 }
@@ -1020,7 +1020,7 @@ input:focus-visible {
   gap: 12px;
   padding-top: 10px;
   border-top: 1px solid rgba(20, 38, 53, 0.12);
-  color: #687781;
+  color: #58656f;
   font-size: 6px;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -1971,6 +1971,10 @@ input:focus-visible {
   font-size: 8px;
   font-weight: 650;
   letter-spacing: 0.12em;
+}
+
+.footer-links > span:first-child {
+  color: #748194;
 }
 
 .footer-links a,
