@@ -1,0 +1,642 @@
+<div class="progresso" aria-hidden="true"><i id="progressoFill"></i></div>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="topo-in">
+      <a class="marca" href="#inicio" aria-label="CortexSoft — início"><img class="logo-img" src="/logo-cortex.jpg" alt="" width="623" height="640" /><span>CortexSoft</span></a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#whatsapp">WhatsApp</a>
+        <a href="#sistemas">Sistemas</a>
+        <a href="#paginas">Páginas</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#faq">Perguntas</a>
+      </nav>
+      <a class="btn btn-vivo btn-topo" href="https://wa.me/5561995568526?text=Oi!%20Quero%20saber%20como%20a%20CortexSoft%20pode%20automatizar%20o%20atendimento%20da%20minha%20empresa." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO IMERSIVO -->
+  <div class="hero" id="hero">
+    <canvas id="redeHero" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <h1>
+          <span class="linha"><span>Nenhum cliente</span></span>
+          <span class="linha"><span><em class="ital">esperando</em></span></span>
+          <span class="linha"><span>resposta.</span></span>
+        </h1>
+        <p class="hero-sub entra d2"><strong>Automação de WhatsApp, sistemas e landing pages</strong> para clínicas e comércios: o cliente te encontra, é respondido <strong>em segundos</strong> e cai direto na agenda.</p>
+        <div class="hero-ctas entra d3">
+          <a class="btn btn-vivo magnetico" href="https://wa.me/5561995568526?text=Oi!%20Quero%20automatizar%20o%20atendimento%20da%20minha%20empresa." target="_blank" rel="noopener">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            Quero automatizar meu atendimento
+          </a>
+          <button class="btn btn-linha demo-btn demo-txt" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            <span>Ver a automação responder</span>
+          </button>
+          <a class="btn btn-linha" href="#simulador">Simular meu resultado</a>
+        </div>
+        <div class="hero-provas entra d4">
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Resposta em segundos, 24h por dia</span>
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Agendamento e lembrete automáticos</span>
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Conversa direta, sem compromisso</span>
+        </div>
+      </div>
+
+      <div class="cena" id="cenaHero">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="anel" aria-hidden="true"></div>
+        <div class="anel a2" aria-hidden="true"></div>
+        <div class="mundo" id="mundoHero">
+          <div class="fone" id="foneHero" role="img" aria-label="Demonstração animada: cliente pede horário no WhatsApp à noite e a automação confirma a consulta em segundos">
+            <div class="sombra-chao"></div>
+            <div class="corpo"></div>
+            <div class="lateral"></div>
+            <div class="tela">
+              <div class="wa-topo">
+                <span class="wa-avatar">CS</span>
+                <span><b>Sua empresa</b><small>online agora</small></span>
+              </div>
+              <div class="wa-chat" id="chatHero">
+                <div class="balao cliente show">Oi! Vocês têm horário amanhã?<small>21:47</small></div>
+                <div class="balao auto show">Oi! Temos às <b>9h</b> e às <b>14h30</b>. Qual você prefere?<small>21:47</small></div>
+                <div class="balao cliente">14h30, por favor<small>21:48</small></div>
+                <div class="balao auto">Pronto, está reservado para você.
+                  <span class="selo-conf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#128C7E" stroke-width="2.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg>Consulta confirmada · amanhã, 14h30</span>
+                  <small>21:48 <span class="ok">✓✓</span></small>
+                </div>
+                <div class="digitando" id="digitandoHero" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <div class="wa-entrada">
+                <span class="wa-campo">Mensagem</span>
+                <span class="wa-enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 20v-6l8-2-8-2V4l19 8-19 8Z"/></svg></span>
+              </div>
+            </div>
+            <div class="reflexo"></div>
+          </div>
+
+          <div class="notif n1" data-depth="14" aria-hidden="true">
+            <span class="icone" style="background:rgba(34,211,238,.2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a8 8 0 1 1-3.2-5.9L21 5l-.8 3.2c.5 1.2.8 2.5.8 3.8Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg></span>
+            <span><b>Novo lead no WhatsApp</b><span>respondido em segundos</span></span>
+          </div>
+          <div class="notif n2" data-depth="18" aria-hidden="true">
+            <span class="icone" style="background:rgba(34,211,238,.2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A5F3FC" stroke-width="2.4" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9ZM10 20a2.2 2.2 0 0 0 4 0"/></svg></span>
+            <span><b>Lembrete enviado</b><span>sem você precisar lembrar</span></span>
+          </div>
+          <div class="notif n3" data-depth="12" aria-hidden="true">
+            <span class="icone" style="background:rgba(34,211,238,.2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span>
+            <span><b>Consulta confirmada</b><span>amanhã, 14h30 · na agenda</span></span>
+          </div>
+        </div>
+        <button class="btn btn-linha demo-btn demo-cena" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+          <span>Ver a automação responder</span>
+        </button>
+        <p class="dica-arraste" aria-hidden="true">Arraste o celular para girar</p>
+      </div>
+    </div>
+
+    <div class="wrap scroll-dica" aria-hidden="true"><span class="trilho"></span> Role para ver acontecendo</div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-in">
+        <span>Automação de WhatsApp <i>✳</i></span><span>Agendamento automático <i>✳</i></span><span>Sistemas para clínicas <i>✳</i></span><span>Landing pages <i>✳</i></span><span>Lembretes anti-falta <i>✳</i></span><span>Automação de WhatsApp <i>✳</i></span><span>Agendamento automático <i>✳</i></span><span>Sistemas para clínicas <i>✳</i></span><span>Landing pages <i>✳</i></span><span>Lembretes anti-falta <i>✳</i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRÊS SOLUÇÕES -->
+  <section class="escura solucoes" id="solucoes" aria-labelledby="solucoes-titulo">
+    <div class="wrap">
+      <div class="solucoes-topo reveal">
+        <span class="rotulo">O que a CortexSoft faz</span>
+        <h2 class="titulo" id="solucoes-titulo">Três frentes, <em class="ital" style="color:var(--lima)">uma empresa no automático</em></h2>
+      </div>
+      <div class="solucoes-grid">
+        <article class="solucao reveal" data-tilt>
+          <div class="solucao-cabeca">
+            <span class="solucao-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 14h4"/></svg></span>
+            <span class="solucao-n">01</span>
+          </div>
+          <h3>Automação de WhatsApp</h3>
+          <p>Responde em segundos, agenda e lembra o cliente — mesmo fora do horário.</p>
+          <a class="solucao-btn" href="#whatsapp">Ver como funciona <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6"/></svg></a>
+        </article>
+        <article class="solucao reveal" data-tilt>
+          <div class="solucao-cabeca">
+            <span class="solucao-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span>
+            <span class="solucao-n">02</span>
+          </div>
+          <h3>Sistemas para clínicas e comércios</h3>
+          <p>Agenda, clientes e financeiro organizados numa tela só, sem planilha.</p>
+          <a class="solucao-btn" href="#sistemas">Ver como funciona <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6"/></svg></a>
+        </article>
+        <article class="solucao reveal" data-tilt>
+          <div class="solucao-cabeca">
+            <span class="solucao-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10.5 6.5h.01M7 16.5h6M7 13.5h10"/></svg></span>
+            <span class="solucao-n">03</span>
+          </div>
+          <h3>Landing pages</h3>
+          <p>Página rápida e bonita que leva quem pesquisa direto ao seu WhatsApp.</p>
+          <a class="solucao-btn" href="#paginas">Ver como funciona <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="clara manifesto" id="manifesto">
+    <div class="wrap">
+      <span class="rotulo reveal">O problema</span>
+      <p class="frase" id="fraseManifesto" style="margin-top:28px">Enquanto você atende um, <span class="destaque">três esperam</span> no WhatsApp. Quem demora, <em class="ital">perde para quem respondeu primeiro.</em></p>
+      <div class="numeros">
+        <div class="numero reveal">
+          <div class="valor"><span data-conta="24">24</span><small>/7</small></div>
+          <p>atendimento rodando, mesmo fora do horário</p>
+        </div>
+        <div class="numero reveal">
+          <div class="valor"><span class="ital">segundos</span></div>
+          <p>entre o cliente chamar e ser respondido</p>
+        </div>
+        <div class="numero reveal">
+          <div class="valor"><span data-conta="3">3</span></div>
+          <p>WhatsApp, sistema e página juntos</p>
+        </div>
+        <div class="numero reveal">
+          <div class="valor"><span data-conta="0">0</span></div>
+          <p>cliente esquecido esperando resposta</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULO 1: WHATSAPP -->
+  <section class="escura cena-modulo" id="whatsapp">
+    <div class="wrap modulo-grid">
+      <div class="modulo-txt reveal">
+        <span class="rotulo">Frente 01 · Automação de WhatsApp</span>
+        <h2 class="titulo">O cliente chama, <em class="ital" style="color:var(--lima)">a resposta já está lá</em></h2>
+        <p class="lead">A automação responde na hora, mostra os horários livres e confirma o agendamento — mesmo com a equipe ocupada ou fora do horário.</p>
+        <div class="fluxo" id="fluxo" role="tablist" aria-label="Etapas do fluxo de agendamento">
+          <button class="passo-fluxo ativo" type="button" role="tab" aria-selected="true" data-fluxo="0">
+            <span class="n">1</span>
+            <span><h3>O cliente chama, a qualquer hora</h3><p>Resposta em segundos, não na segunda-feira.</p></span>
+            <i class="barra"></i>
+          </button>
+          <button class="passo-fluxo" type="button" role="tab" aria-selected="false" data-fluxo="1">
+            <span class="n">2</span>
+            <span><h3>Ele escolhe o horário na conversa</h3><p>Horários livres ali mesmo, sem ligação nem espera.</p></span>
+            <i class="barra"></i>
+          </button>
+          <button class="passo-fluxo" type="button" role="tab" aria-selected="false" data-fluxo="2">
+            <span class="n">3</span>
+            <span><h3>Confirmação e lembrete automáticos</h3><p>Cai na agenda e o cliente é lembrado antes. Menos falta.</p></span>
+            <i class="barra"></i>
+          </button>
+        </div>
+        <div class="modulo-cta">
+          <a class="btn btn-vivo magnetico" href="https://wa.me/5561995568526?text=Oi!%20Quero%20automatizar%20o%20WhatsApp%20da%20minha%20empresa." target="_blank" rel="noopener">Quero automatizar meu WhatsApp</a>
+        </div>
+      </div>
+      <div class="modulo-visual reveal">
+        <div class="cena-mini" id="cenaWhats">
+          <div class="halo" aria-hidden="true"></div>
+          <div class="fone mini" id="foneWhats" role="img" aria-label="Demonstração do fluxo de agendamento automatizado no WhatsApp">
+            <div class="sombra-chao"></div>
+            <div class="corpo"></div>
+            <div class="tela">
+              <div class="wa-topo">
+                <span class="wa-avatar">CS</span>
+                <span><b>Sua empresa</b><small>online agora</small></span>
+              </div>
+              <div class="wa-chat" id="chatWhats">
+                <div class="balao cliente" data-etapa="0">Boa noite! Ainda dá para agendar para sábado?<small>21:47</small></div>
+                <div class="balao auto" data-etapa="0">Boa noite! Dá sim. Sábado temos <b>9h</b>, <b>10h30</b> e <b>13h</b>. Qual fica melhor?<small>21:47</small></div>
+                <div class="balao cliente" data-etapa="1">10h30, por favor<small>21:48</small></div>
+                <div class="balao auto" data-etapa="2">Perfeito, reservado!
+                  <span class="selo-conf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#128C7E" stroke-width="2.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg>Sábado, 10h30 · confirmado</span>
+                  <small>21:48 <span class="ok">✓✓</span></small>
+                </div>
+                <div class="balao auto" data-etapa="2">Te mando um lembrete no sábado de manhã. Até lá!<small>21:48 <span class="ok">✓✓</span></small></div>
+                <div class="digitando" id="digitandoWhats" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <div class="wa-entrada">
+                <span class="wa-campo">Mensagem</span>
+                <span class="wa-enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 20v-6l8-2-8-2V4l19 8-19 8Z"/></svg></span>
+              </div>
+            </div>
+            <div class="reflexo"></div>
+          </div>
+          <div class="badge-flutua b1" data-flutua aria-hidden="true">
+            <span class="icone" style="background:rgba(34,211,238,.2)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+            <span><b>Respondido em segundos</b><span>mesmo às 21h47</span></span>
+          </div>
+          <div class="badge-flutua b2" data-flutua aria-hidden="true">
+            <span class="icone" style="background:rgba(34,211,238,.2)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#A5F3FC" stroke-width="2.4" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9ZM10 20a2.2 2.2 0 0 0 4 0"/></svg></span>
+            <span><b>Lembrete programado</b><span>menos falta na agenda</span></span>
+          </div>
+        </div>
+        <p class="visual-legenda"><span class="demo-tag">Demonstração ilustrativa</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULO 2: SISTEMAS -->
+  <section class="clara cena-modulo" id="sistemas">
+    <div class="wrap modulo-grid inverte">
+      <div class="modulo-txt reveal">
+        <span class="rotulo">Frente 02 · Sistemas</span>
+        <h2 class="titulo">Sua clínica organizada, <em class="ital" style="color:var(--verde)">sem caderno e sem planilha</em></h2>
+        <p class="lead">Agenda, clientes e financeiro num sistema só, integrado ao WhatsApp.</p>
+        <div class="abas" id="abas" role="tablist" aria-label="Áreas do sistema">
+          <button class="aba ativa" type="button" role="tab" aria-selected="true" data-aba="0">Agenda do dia<i class="barra"></i></button>
+          <button class="aba" type="button" role="tab" aria-selected="false" data-aba="1">Clientes e retornos<i class="barra"></i></button>
+          <button class="aba" type="button" role="tab" aria-selected="false" data-aba="2">Financeiro<i class="barra"></i></button>
+        </div>
+        <p class="aba-txt" id="abaTexto"><b>Quem vem e quem já confirmou</b> — numa tela só.</p>
+        <ul class="checks">
+          <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Confirmação entra sozinha</b> na agenda.</span></li>
+          <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Passa para um humano</b> quando precisa, com o histórico.</span></li>
+        </ul>
+        <div class="modulo-cta">
+          <a class="btn btn-verde magnetico" href="https://wa.me/5561995568526?text=Oi!%20Quero%20um%20sistema%20para%20organizar%20minha%20cl%C3%ADnica%2Fcom%C3%A9rcio." target="_blank" rel="noopener">Quero organizar minha empresa</a>
+        </div>
+      </div>
+      <div class="modulo-visual reveal">
+        <div class="painel-palco" id="painelPalco">
+          <div class="painel" id="painel" role="img" aria-label="Demonstração do painel do sistema com agenda, clientes e financeiro">
+            <div class="painel-topo">
+              <i style="background:#E0655A"></i><i style="background:#A5F3FC"></i><i style="background:#22D3EE"></i>
+              <span class="url">sistema.sua-empresa.com.br</span>
+            </div>
+            <div class="painel-corpo">
+              <div class="painel-menu" id="painelMenu" aria-hidden="true">
+                <span class="on">Agenda</span><span>Clientes</span><span>Financeiro</span><span>WhatsApp</span>
+              </div>
+              <div class="painel-main">
+                <div class="tela-painel on" data-tela="0">
+                  <h3>Agenda de amanhã</h3>
+                  <p class="sub">Confirmações chegando pelo WhatsApp</p>
+                  <div style="margin-top:22px">
+                    <div class="linha-agenda"><span class="hora">09:00</span><span><b>Avaliação inicial</b><small>Cliente novo · veio da página</small></span><span class="status ok">Confirmado</span></div>
+                    <div class="linha-agenda"><span class="hora">10:30</span><span><b>Retorno</b><small>Cliente da casa · lembrete enviado</small></span><span class="status ok">Confirmado</span></div>
+                    <div class="linha-agenda"><span class="hora">14:30</span><span><b>Consulta</b><small>Agendado ontem, às 21h48, pela automação</small></span><span class="status ok">Confirmado</span></div>
+                    <div class="linha-agenda"><span class="hora">16:00</span><span><b>Primeira visita</b><small>Aguardando resposta do cliente</small></span><span class="status espera">Aguardando</span></div>
+                  </div>
+                </div>
+                <div class="tela-painel" data-tela="1">
+                  <h3>Clientes e retornos</h3>
+                  <p class="sub">Quem está na hora de voltar</p>
+                  <div style="margin-top:22px">
+                    <div class="linha-agenda"><span class="hora">Hoje</span><span><b>Retorno vencendo</b><small>Última visita há 30 dias</small></span><span class="status espera">Chamar</span></div>
+                    <div class="linha-agenda"><span class="hora">Hoje</span><span><b>Aniversariante da semana</b><small>Mensagem pronta para enviar</small></span><span class="status ok">Pronto</span></div>
+                    <div class="linha-agenda"><span class="hora">Sex</span><span><b>Pacote terminando</b><small>Restam 2 sessões</small></span><span class="status espera">Renovar</span></div>
+                    <div class="linha-agenda"><span class="hora">Seg</span><span><b>Cliente novo da página</b><small>Chegou pelo botão de WhatsApp</small></span><span class="status ok">Na agenda</span></div>
+                  </div>
+                </div>
+                <div class="tela-painel" data-tela="2">
+                  <h3>Financeiro da semana</h3>
+                  <p class="sub">Entradas por dia, sem planilha</p>
+                  <div class="kpis" style="margin-top:22px">
+                    <div class="kpi"><div class="v">Seg–Sex</div><p>semana acompanhada em tempo real</p></div>
+                    <div class="kpi"><div class="v">0</div><p>planilhas soltas para fechar o mês</p></div>
+                    <div class="kpi"><div class="v">1 tela</div><p>para ver o que entrou e o que falta</p></div>
+                  </div>
+                  <div class="mini-barras" aria-hidden="true">
+                    <i style="height:42%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:72%"></i><i class="ambar" style="height:88%"></i><i style="height:64%"></i><i style="height:78%"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="visual-legenda"><span class="demo-tag">Demonstração ilustrativa</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULO 3: LANDING PAGES -->
+  <section class="clara cena-modulo" id="paginas" style="background:linear-gradient(180deg,#0A101D,var(--papel))">
+    <div class="wrap modulo-grid">
+      <div class="modulo-txt reveal">
+        <span class="rotulo">Frente 03 · Landing pages</span>
+        <h2 class="titulo">É assim que o cliente <em class="ital" style="color:var(--verde)">te encontra</em></h2>
+        <p class="lead">Página rápida e bonita que leva o cliente direto ao WhatsApp — pronta para Google, Instagram e anúncio. Ela rola sozinha, como na mão do cliente.</p>
+        <div class="mini-cards">
+          <div class="mini-card">
+            <span class="icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+            <h3>Feita para o celular</h3>
+            <p>Abre rápido, botão de WhatsApp sempre à mão.</p>
+          </div>
+          <div class="mini-card">
+            <span class="icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
+            <h3>Pronta para ser achada</h3>
+            <p>Serviços e horários claros para quem pesquisa.</p>
+          </div>
+          <div class="mini-card">
+            <span class="icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+            <h3>Com a sua cara</h3>
+            <p>Identidade da sua empresa, não modelo pronto.</p>
+          </div>
+        </div>
+        <div class="modulo-cta">
+          <a class="btn btn-verde magnetico" href="https://wa.me/5561995568526?text=Oi!%20Quero%20uma%20landing%20page%20para%20minha%20empresa." target="_blank" rel="noopener">Quero uma página assim</a>
+        </div>
+      </div>
+      <div class="modulo-visual reveal">
+        <div class="landing-palco" id="landingPalco">
+          <div class="browser" id="browserMock" role="img" aria-label="Demonstração de landing page de clínica rolando, com botão de agendamento pelo WhatsApp">
+            <div class="browser-barra">
+              <i style="background:#E0655A"></i><i style="background:#A5F3FC"></i><i style="background:#22D3EE"></i>
+              <span class="url">sua-clinica.com.br</span>
+            </div>
+            <div class="browser-janela">
+              <div class="browser-pagina">
+                <div class="bp-topo">
+                  <span class="bp-logo">Clínica Exemplo</span>
+                  <span class="bp-menu">Serviços&nbsp;&nbsp;·&nbsp;&nbsp;Avaliações&nbsp;&nbsp;·&nbsp;&nbsp;Horários</span>
+                </div>
+                <div class="bp-hero">
+                  <div>
+                    <span class="bp-selo">★ 4,9 · avaliação ilustrativa</span>
+                    <h3>Cuidado que cabe <em class="ital">na sua agenda</em></h3>
+                    <p>Horários flexíveis e agendamento em menos de um minuto, direto pelo WhatsApp.</p>
+                    <span class="mock-cta">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>
+                      Agendar pelo WhatsApp
+                    </span>
+                    <p class="bp-micro">Resposta em segundos · seg a sáb, 8h–20h</p>
+                  </div>
+                  <div class="mock-foto" aria-hidden="true">
+                    <span class="bp-chip-foto">Agenda aberta<br/><b>amanhã, 9h e 14h30</b></span>
+                  </div>
+                </div>
+                <div class="bp-secao">
+                  <h4>Nossos serviços</h4>
+                  <div class="bp-cards">
+                    <div class="bp-card"><b>Avaliação inicial</b><p>Primeira conversa para entender o que você precisa.</p><p class="preco">Agendar →</p></div>
+                    <div class="bp-card"><b>Tratamento completo</b><p>Plano feito para você, com retorno acompanhado.</p><p class="preco">Agendar →</p></div>
+                    <div class="bp-card"><b>Manutenção</b><p>Retornos programados, sem você precisar lembrar.</p><p class="preco">Agendar →</p></div>
+                  </div>
+                </div>
+                <div class="bp-secao">
+                  <h4>Quem já veio, recomenda</h4>
+                  <div class="bp-depo">
+                    <span class="bp-estrelas" aria-hidden="true">★★★★★</span>
+                    <p>“Agendei pelo WhatsApp em um minuto e recebi lembrete no dia. Não precisei ligar nenhuma vez.”</p>
+                    <small>Depoimento ilustrativo da demonstração</small>
+                  </div>
+                </div>
+                <div class="bp-final">
+                  <b>Pronto para agendar?</b>
+                  <span class="mock-cta">Chamar no WhatsApp</span>
+                </div>
+              </div>
+              <span class="bp-wa-flutua" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>
+              </span>
+            </div>
+          <div class="landing-fone" aria-hidden="true">
+            <div class="mini">
+              <b>Cuidado que cabe na sua agenda</b>
+              <span class="mini-estrelas">★ 4,9 · avaliações</span>
+              <div class="faixa-foto"></div>
+              <span class="mini-linha">Avaliação inicial</span>
+              <span class="mini-linha">Tratamento completo</span>
+              <div class="botao">Agendar agora</div>
+            </div>
+          </div>
+        </div>
+        <p class="visual-legenda"><span class="demo-tag">Demonstração de landing page</span></p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- SIMULADOR -->
+  <section class="escura simulador" id="simulador">
+    <div class="wrap sim-grid">
+      <div class="reveal">
+        <span class="rotulo">Simulador de rentabilidade</span>
+        <h2 class="titulo">Quanto o atendimento manual <em class="ital" style="color:var(--lima)">custa para você?</em></h2>
+        <p class="lead">Arraste com os números da sua empresa e veja quanto fica na mesa todo mês no atendimento manual.</p>
+        <div style="margin-top:48px">
+          <div class="controle">
+            <label for="simAtend">Atendimentos por mês <output id="outAtend" for="simAtend">780</output></label>
+            <input type="range" id="simAtend" min="100" max="3000" step="20" value="780" />
+          </div>
+          <div class="controle">
+            <label for="simMin">Minutos por atendimento manual <output id="outMin" for="simMin">6 min</output></label>
+            <input type="range" id="simMin" min="2" max="20" step="1" value="6" />
+          </div>
+          <div class="controle">
+            <label for="simTicket">Valor médio de um atendimento <output id="outTicket" for="simTicket">R$ 120</output></label>
+            <input type="range" id="simTicket" min="30" max="400" step="10" value="120" />
+          </div>
+        </div>
+        <p class="sim-aviso">Estimativa ilustrativa, só com os seus números: horas recuperadas = atendimentos × minutos. O valor supõe, de forma conservadora, que 1 em cada 4 horas recuperadas vire um atendimento pago no valor médio informado. Não é garantia de resultado.</p>
+      </div>
+      <div class="sim-resultado reveal">
+        <span class="tag">Potencial recuperado</span>
+        <div class="sim-num"><span id="simValor">R$ 2.340</span><small>/mês</small></div>
+        <p class="sim-secundario"><b id="simAno">R$ 28.080</b> por ano · <b id="simHoras">78 h</b> recuperadas por mês</p>
+        <p id="simTexto">São quase <b>10 dias inteiros</b> por mês só respondendo mensagem — tempo que pode virar atendimento vendido.</p>
+        <a class="btn btn-vivo magnetico" href="https://wa.me/5561995568526?text=Oi!%20Fiz%20a%20simula%C3%A7%C3%A3o%20no%20site%20e%20quero%20recuperar%20esse%20valor." target="_blank" rel="noopener">Quero recuperar esse valor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="clara processo" id="processo">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="rotulo">Processo</span>
+        <h2 class="titulo">Do primeiro papo à <em class="ital" style="color:var(--verde)">empresa no automático</em></h2>
+      </div>
+      <div class="passos" id="passos">
+        <div class="trilha" aria-hidden="true"><i id="trilhaFill"></i></div>
+        <article class="passo reveal">
+          <span class="bola">1</span>
+          <h3>Diagnóstico</h3>
+          <p>Entendemos onde o cliente espera e onde a agenda trava.</p>
+        </article>
+        <article class="passo reveal">
+          <span class="bola">2</span>
+          <h3>Construção</h3>
+          <p>Montamos tudo na medida da sua rotina. Você aprova antes de ir ao ar.</p>
+        </article>
+        <article class="passo reveal">
+          <span class="bola">3</span>
+          <h3>Operação</h3>
+          <p>Entra no ar no seu número, com a equipe treinada e a gente por perto.</p>
+        </article>
+        <article class="passo reveal">
+          <span class="bola">4</span>
+          <h3>Escala</h3>
+          <p>Cresça sem contratar mais gente só para responder mensagem.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM SOMOS -->
+  <section class="clara quem" id="quem-somos">
+    <div class="wrap quem-grid">
+      <div class="reveal">
+        <span class="rotulo">Quem somos</span>
+        <h2 class="titulo">Feita por quem entende do <em class="ital" style="color:var(--verde)">seu atendimento</em></h2>
+        <p class="lead">A CortexSoft nasceu para resolver um problema simples: negócio bom perdendo cliente porque ninguém respondeu a tempo. Construímos automação, sistema e página do tamanho da sua operação — sem pacote genérico.</p>
+        <div class="local-card">
+          <div class="cidade">Do seu <em class="ital">jeito</em></div>
+          <p>Automação, sistema e página montados para a sua rotina — não o contrário.</p>
+        </div>
+      </div>
+      <div class="diferenciais">
+        <article class="diferencial reveal">
+          <span class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.3" stroke-linecap="round"><path d="M21 12a8 8 0 1 1-3.2-5.9L21 5l-.8 3.2c.5 1.2.8 2.5.8 3.8Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg></span>
+          <div>
+            <h3>Direto com quem constrói</h3>
+            <p>Você fala com quem monta sua automação. Sem robô de suporte.</p>
+          </div>
+        </article>
+        <article class="diferencial reveal">
+          <span class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.3" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div>
+            <h3>Do jeito certo, sem gambiarra</h3>
+            <p>Nada de disparo em massa: seu número protegido de bloqueio.</p>
+          </div>
+        </article>
+        <article class="diferencial reveal">
+          <span class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.3" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8.5 7.5 15.5 16M15 6h-6M18 9v6"/></svg></span>
+          <div>
+            <h3>Tudo conversando entre si</h3>
+            <p>O cliente que chama já cai na agenda. Sem copiar e colar.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="clara faq-sec" id="faq">
+    <div class="wrap">
+      <div class="reveal" style="text-align:center">
+        <span class="rotulo" style="justify-content:center">Perguntas frequentes</span>
+        <h2 class="titulo" style="margin-inline:auto">Antes de <em class="ital" style="color:var(--verde)">chamar a gente</em></h2>
+      </div>
+      <div class="faq">
+        <details class="reveal">
+          <summary>Preciso trocar o número de WhatsApp da empresa?<span class="mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+          <p>Não necessariamente. Avaliamos seu caso e indicamos o caminho que não atrapalha sua rotina nem arrisca o número.</p>
+        </details>
+        <details class="reveal">
+          <summary>A automação responde fora do horário comercial?<span class="mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+          <p>Sim — é aí que ela mais ajuda. O cliente agenda à noite e sua equipe encontra tudo organizado.</p>
+        </details>
+        <details class="reveal">
+          <summary>E quando o cliente quer falar com uma pessoa?<span class="mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+          <p>A automação passa a conversa para sua equipe, com todo o histórico. O humano entra na hora que importa.</p>
+        </details>
+        <details class="reveal">
+          <summary>Isso pode bloquear meu número ou virar spam?<span class="mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+          <p>Não do jeito que construímos: respondemos quem chamou você e lembramos quem agendou. Nada de disparo para lista comprada.</p>
+        </details>
+        <details class="reveal">
+          <summary>Em quanto tempo fica pronto?<span class="mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+          <p>Depende do projeto. No diagnóstico fechamos escopo, prazo e orçamento por escrito, antes de você decidir.</p>
+        </details>
+        <details class="reveal">
+          <summary>Vocês atendem a minha cidade?<span class="mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+          <p>Sim. O trabalho é digital, então atendemos empresas de qualquer lugar — chama no WhatsApp e a gente conversa.</p>
+        </details>
+        <details class="reveal">
+          <summary>Quanto custa?<span class="mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+          <p>Depende da operação. Entendemos sua rotina e passamos orçamento fechado, sem surpresa.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee marquee-solto marquee-reversa" aria-hidden="true">
+    <div class="marquee-in">
+      <span>Automação de WhatsApp <i>✳</i></span><span>Agendamento automático <i>✳</i></span><span>Sistemas para clínicas <i>✳</i></span><span>Landing pages <i>✳</i></span><span>Lembretes anti-falta <i>✳</i></span><span>Automação de WhatsApp <i>✳</i></span><span>Agendamento automático <i>✳</i></span><span>Sistemas para clínicas <i>✳</i></span><span>Landing pages <i>✳</i></span><span>Lembretes anti-falta <i>✳</i></span>
+    </div>
+  </div>
+
+  <!-- CTA FINAL -->
+  <section class="escura cta-final" id="ctaFinal">
+    <canvas id="redeCta" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2 class="reveal">Pronto para responder <em class="ital">em segundos?</em></h2>
+      <p class="reveal">Conta como sua empresa atende hoje e a gente mostra onde a automação entra. Sem compromisso.</p>
+      <a class="btn btn-branco magnetico reveal" href="https://wa.me/5561995568526?text=Oi!%20Quero%20colocar%20minha%20empresa%20em%20modo%20autom%C3%A1tico." target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+        Quero falar com a CortexSoft
+      </a>
+    </div>
+  </section>
+</main>
+
+<div class="cta-fixo" id="ctaFixo">
+  <a href="https://wa.me/5561995568526?text=Oi!%20Quero%20saber%20como%20a%20CortexSoft%20pode%20automatizar%20o%20atendimento%20da%20minha%20empresa." target="_blank" rel="noopener" aria-label="Falar no WhatsApp com a CortexSoft">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+    Falar no WhatsApp
+  </a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="rodape">
+      <div>
+        <a class="marca marca-rodape" href="#inicio" aria-label="CortexSoft — voltar ao início"><img class="logo-img" src="/logo-cortex.jpg" alt="" width="623" height="640" loading="lazy" /><span>CortexSoft</span></a>
+        <p class="sobre">Automação de WhatsApp, sistemas e landing pages para nenhum cliente ficar esperando.</p>
+      </div>
+      <nav aria-label="Serviços">
+        <h3>Serviços</h3>
+        <ul>
+          <li><a href="#whatsapp">Automação de WhatsApp</a></li>
+          <li><a href="#sistemas">Sistemas para clínicas e comércios</a></li>
+          <li><a href="#paginas">Landing pages</a></li>
+          <li><a href="#simulador">Simulador de rentabilidade</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Navegar">
+        <h3>Navegar</h3>
+        <ul>
+          <li><a href="#manifesto">O problema</a></li>
+          <li><a href="#processo">Processo</a></li>
+          <li><a href="#quem-somos">Quem somos</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Contato</h3>
+        <p class="contato-linha">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>
+          <span>WhatsApp<br/><a href="https://wa.me/5561995568526" target="_blank" rel="noopener">(61) 99556-8526</a></span>
+        </p>
+        <p class="contato-linha">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          <span>E-mail<br/><a href="mailto:cortexsoft.br@gmail.com">cortexsoft.br@gmail.com</a></span>
+        </p>
+        <p class="contato-linha">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          <span>Brasília-DF<br/>atendimento digital para todo o Brasil</span>
+        </p>
+      </div>
+    </div>
+    <div class="rodape-base">
+      <span>© 2026 CortexSoft.</span>
+      <nav class="rodape-legal" aria-label="Links legais">
+        <a href="/politica-de-privacidade.html">Privacidade e cookies</a>
+        <a href="/termos-de-uso.html">Termos de uso</a>
+        <a href="/politica-de-cancelamento-e-reembolso.html">Cancelamento e reembolso</a>
+        <button type="button" data-cookie-prefs>Preferências de cookies</button>
+      </nav>
+    </div>
+  </div>
+</footer>
