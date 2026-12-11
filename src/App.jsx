@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowRight,
@@ -7,13 +7,15 @@ import {
   ChevronDown,
   MapPin,
   MessageCircle,
-  Zap,
 } from 'lucide-react';
+import { applyAnalyticsConsent, readConsent } from './analytics.js';
+import CookieConsent from './CookieConsent.jsx';
+import WhatsAppLink from './WhatsAppLink.jsx';
 import './App.css';
 
-const CookieConsent = lazy(() => import('./CookieConsent.jsx'));
+const SolutionPreview = lazy(() => import('./SolutionPreview.jsx'));
+const PotentialSimulator = lazy(() => import('./PotentialSimulator.jsx'));
 
-const WHATSAPP_NUMBER = '5561995568526';
 const CONTACT_MESSAGES = {
   header:
     'Olá! Vim pelo botão do cabeçalho da Cortex Soft. Quero conversar sobre uma landing page para meu negócio em Brasília-DF.',
@@ -186,307 +188,30 @@ const questions = [
   },
 ];
 
-function buildWhatsAppUrl(message) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
-
-function WhatsAppLink({ className, message, children }) {
-  return (
-    <a
-      className={className}
-      href={buildWhatsAppUrl(message)}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {children}
-    </a>
+function DeferredRender({ children, className }) {
+  const ref = useRef(null);
+  const [shouldRender, setShouldRender] = useState(
+    () => !('IntersectionObserver' in window),
   );
-}
 
-function SolutionPreview({ activeSolution, profile, onProfileChange }) {
-  const previewMessage =
-    `Olá! Vim pela prévia de ${profile.label.toLowerCase()} na seção Soluções da Cortex Soft. ` +
-    `${profile.greeting.replace(/^Olá!\s*/, '')}`;
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) {
+      return undefined;
+    }
 
-  if (activeSolution === 'whatsapp') {
-    return (
-      <div className="solution-preview solution-preview--phone">
-        <div className="preview-caption">
-          <span>PRÉVIA DE ATENDIMENTO</span>
-          <span className="preview-caption__status">
-            <i aria-hidden="true" />
-            WHATSAPP
-          </span>
-        </div>
-        <div className="phone-frame">
-          <div className="phone-frame__notch" aria-hidden="true" />
-          <div className="phone-screen">
-            <div className="phone-screen__top">
-              <span className="phone-screen__avatar" aria-hidden="true">C</span>
-              <span>
-                <strong>{profile.business}</strong>
-                <small>Atendimento pelo WhatsApp</small>
-              </span>
-              <span className="phone-screen__online" aria-hidden="true" />
-            </div>
-            <p className="phone-screen__date">HOJE</p>
-            <div className="chat-bubble chat-bubble--business">
-              Oi! Como podemos ajudar?
-              <small>09:41</small>
-            </div>
-            <div className="chat-bubble chat-bubble--visitor">
-              {profile.greeting}
-              <small>09:41 <Check aria-hidden="true" /></small>
-            </div>
-            <div className="phone-screen__hint">
-              A mensagem já chega com o contexto da página.
-            </div>
-            <WhatsAppLink
-              className="phone-screen__action"
-              message={previewMessage}
-            >
-              <MessageCircle aria-hidden="true" />
-              Testar a conversa
-              <ArrowUpRight aria-hidden="true" />
-            </WhatsAppLink>
-          </div>
-        </div>
-      </div>
-    );
-  }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setShouldRender(true);
+      observer.disconnect();
+    }, { rootMargin: '300px 0px' });
 
-  if (activeSolution === 'performance') {
-    return (
-      <div className="solution-preview solution-preview--dashboard">
-        <div className="preview-caption">
-          <span>PAINEL DE PERFORMANCE</span>
-          <span className="preview-caption__status">PRÉVIA ILUSTRATIVA</span>
-        </div>
-        <div className="performance-window">
-          <div className="performance-window__header">
-            <div>
-              <span className="window-kicker">VISÃO DO PROJETO</span>
-              <h3>Presença digital</h3>
-            </div>
-            <span className="performance-window__icon"><Zap aria-hidden="true" /></span>
-          </div>
-          <div className="performance-score">
-            <div className="performance-score__ring" role="img" aria-label="Pontuação a medir após a publicação">
-              <span>—</span>
-            </div>
-            <div>
-              <strong>Pontuação de performance</strong>
-              <span>Medida após publicar a página</span>
-            </div>
-          </div>
-          <div className="performance-checks">
-            <div className="performance-check">
-              <span><Check aria-hidden="true" /></span>
-              <div><strong>Carregamento</strong><small>Estrutura enxuta, sem bibliotecas visuais pesadas</small></div>
-              <b>BASE DO PROJETO</b>
-            </div>
-            <div className="performance-check">
-              <span><Check aria-hidden="true" /></span>
-              <div><strong>Experiência mobile</strong><small>Layout responsivo e ações fáceis de tocar</small></div>
-              <b>INCLUÍDA</b>
-            </div>
-          </div>
-          <div className="performance-location">
-            <MapPin aria-hidden="true" />
-            <span><strong>Brasília-DF</strong><small>Origem dos cliques aparece após configurar a mensuração.</small></span>
-            <span className="performance-location__dots" aria-hidden="true">···</span>
-          </div>
-        </div>
-        <p className="preview-footnote">
-          Pontos, dados e nomes reais só podem ser confirmados com a página publicada e mensuração configurada.
-        </p>
-      </div>
-    );
-  }
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className="solution-preview solution-preview--website">
-      <div className="preview-caption">
-        <span>PRÉVIA DE PÁGINA LOCAL</span>
-        <label className="preview-select">
-          <span className="sr-only">Escolha um segmento para visualizar a página</span>
-          <select
-            value={profile.value}
-            onChange={(event) => onProfileChange(event.target.value)}
-          >
-            {previewProfiles.map((option) => (
-              <option value={option.value} key={option.value}>{option.label}</option>
-            ))}
-          </select>
-          <ChevronDown aria-hidden="true" />
-        </label>
-      </div>
-      <div className="browser-window">
-        <div className="browser-window__bar">
-          <span className="browser-window__dots" aria-hidden="true"><i /><i /><i /></span>
-          <span className="browser-window__address">seunegocio.com.br</span>
-          <span className="browser-window__lock" aria-hidden="true">●</span>
-        </div>
-        <div className="local-page">
-          <div className="local-page__nav">
-            <span className="local-page__brand"><i aria-hidden="true" />{profile.business}</span>
-            <span className="local-page__menu">Serviços&nbsp;&nbsp;&nbsp; Sobre&nbsp;&nbsp;&nbsp; Contato</span>
-          </div>
-          <div className="local-page__hero">
-            <div className="local-page__copy">
-              <span className="local-page__eyebrow"><MapPin aria-hidden="true" /> BRASÍLIA · DF</span>
-              <h3>{profile.headline}</h3>
-              <p>{profile.description}</p>
-              <WhatsAppLink className="local-page__button" message={previewMessage}>
-                <MessageCircle aria-hidden="true" />
-                {profile.action}
-                <ArrowRight aria-hidden="true" />
-              </WhatsAppLink>
-            </div>
-            <div className={`local-page__art local-page__art--${profile.value}`} aria-hidden="true">
-              <span className="local-page__art-orbit" />
-              <span className="local-page__art-sun" />
-              <span className="local-page__art-card local-page__art-card--one" />
-              <span className="local-page__art-card local-page__art-card--two" />
-            </div>
-          </div>
-          <div className="local-page__footer">
-            <span>FEITO PARA O SEU NEGÓCIO</span>
-            <span>CONTATO DIRETO · BRASÍLIA-DF</span>
-          </div>
-        </div>
-      </div>
-      <p className="preview-footnote">Interface conceitual. Conteúdo e identidade adaptados ao seu negócio.</p>
-    </div>
-  );
-}
-
-function RangeControl({ id, label, value, min, max, step, formattedValue, onChange, hint }) {
-  return (
-    <div className="range-control">
-      <div className="range-control__heading">
-        <label htmlFor={id}>{label}</label>
-        <output htmlFor={id}>{formattedValue}</output>
-      </div>
-      <input
-        id={id}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        aria-valuetext={formattedValue}
-        aria-describedby={`${id}-hint`}
-        onChange={(event) => onChange(Number(event.target.value))}
-      />
-      <span className="sr-only" id={`${id}-hint`}>
-        Intervalo de {hint[0]} a {hint[1]}.
-      </span>
-      <div className="range-control__bounds" aria-hidden="true">
-        <span>{hint[0]}</span>
-        <span>{hint[1]}</span>
-      </div>
-    </div>
-  );
-}
-
-function PotentialSimulator() {
-  const [visits, setVisits] = useState(1200);
-  const [contactRate, setContactRate] = useState(4);
-  const [closingRate, setClosingRate] = useState(20);
-  const [ticket, setTicket] = useState(350);
-
-  const conversations = Math.round((visits * contactRate) / 100);
-  const estimatedSales = Math.round((conversations * closingRate) / 100);
-  const estimatedRevenue = estimatedSales * ticket;
-  const numberFormat = new Intl.NumberFormat('pt-BR');
-  const currencyFormat = new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-    maximumFractionDigits: 0,
-  });
-  const simulatorMessage =
-    `Olá! Vim pelo simulador da Cortex Soft e quero conversar sobre uma landing page para meu negócio em Brasília-DF. ` +
-    `Meu cenário ilustrativo: ${numberFormat.format(visits)} visitas/mês, ${contactRate}% de contato, ` +
-    `cerca de ${numberFormat.format(conversations)} conversas, ${closingRate}% de fechamento, ` +
-    `ticket médio de ${currencyFormat.format(ticket)} e potencial estimado de ${currencyFormat.format(estimatedRevenue)}.`;
-
-  return (
-    <div className="simulator-card">
-      <div className="simulator-controls">
-        <div className="simulator-controls__intro">
-          <span className="section-index">Seu cenário</span>
-          <p>Use seus números para explorar uma possibilidade.</p>
-        </div>
-        <RangeControl
-          id="monthly-visits"
-          label="Visitas mensais"
-          value={visits}
-          min={100}
-          max={10000}
-          step={100}
-          formattedValue={numberFormat.format(visits)}
-          hint={['100', '10.000']}
-          onChange={setVisits}
-        />
-        <RangeControl
-          id="contact-rate"
-          label="Taxa de contato estimada"
-          value={contactRate}
-          min={1}
-          max={30}
-          step={1}
-          formattedValue={`${contactRate}%`}
-          hint={['1%', '30%']}
-          onChange={setContactRate}
-        />
-        <RangeControl
-          id="closing-rate"
-          label="Conversas que viram clientes"
-          value={closingRate}
-          min={1}
-          max={100}
-          step={1}
-          formattedValue={`${closingRate}%`}
-          hint={['1%', '100%']}
-          onChange={setClosingRate}
-        />
-        <RangeControl
-          id="average-ticket"
-          label="Ticket médio"
-          value={ticket}
-          min={50}
-          max={5000}
-          step={50}
-          formattedValue={currencyFormat.format(ticket)}
-          hint={['R$ 50', 'R$ 5.000']}
-          onChange={setTicket}
-        />
-      </div>
-
-      <div className="simulator-results">
-        <span className="simulator-results__label">Estimativa do cenário</span>
-        <div className="simulator-result">
-          <span>Conversas no WhatsApp</span>
-          <strong>{numberFormat.format(conversations)}<small>/ mês</small></strong>
-        </div>
-        <div className="simulator-result">
-          <span>Clientes estimados</span>
-          <strong>{numberFormat.format(estimatedSales)}<small>/ mês</small></strong>
-        </div>
-        <div className="simulator-result simulator-result--revenue">
-          <span>Potencial de faturamento</span>
-          <strong>{currencyFormat.format(estimatedRevenue)}</strong>
-        </div>
-        <p className="simulator-results__note">
-          Os valores iniciais são ilustrativos. Substitua pelas suas métricas: estimativas não garantem contatos, vendas ou faturamento.
-        </p>
-        <WhatsAppLink className="button button--primary simulator-results__cta" message={simulatorMessage}>
-          <MessageCircle aria-hidden="true" />
-          Conversar sobre este cenário
-          <ArrowRight aria-hidden="true" />
-        </WhatsAppLink>
-      </div>
+    <div ref={ref} className={className}>
+      {shouldRender ? children : null}
     </div>
   );
 }
@@ -495,9 +220,15 @@ function App() {
   const [activeSolution, setActiveSolution] = useState(solutions[0].id);
   const [activeProfile, setActiveProfile] = useState(previewProfiles[0].value);
   const [openQuestion, setOpenQuestion] = useState(0);
+  const [initialConsent] = useState(readConsent);
+  const [cookieConsentNeedsDecision] = useState(initialConsent === null);
   const [cookiePreferencesOpen, setCookiePreferencesOpen] = useState(
     () => new URLSearchParams(window.location.search).get('cookies') === '1',
   );
+
+  useEffect(() => {
+    applyAnalyticsConsent(initialConsent);
+  }, [initialConsent]);
 
   const currentSolution = solutions.find((solution) => solution.id === activeSolution);
   const currentProfile = previewProfiles.find((profile) => profile.value === activeProfile);
@@ -663,11 +394,16 @@ function App() {
               </div>
 
               <div className="solutions-visual">
-                <SolutionPreview
-                  activeSolution={activeSolution}
-                  profile={currentProfile}
-                  onProfileChange={setActiveProfile}
-                />
+                <DeferredRender className="solution-preview-placeholder">
+                  <Suspense fallback={null}>
+                    <SolutionPreview
+                      activeSolution={activeSolution}
+                      profile={currentProfile}
+                      profiles={previewProfiles}
+                      onProfileChange={setActiveProfile}
+                    />
+                  </Suspense>
+                </DeferredRender>
               </div>
             </div>
           </div>
@@ -684,7 +420,11 @@ function App() {
                 Ajuste os controles com os dados do seu negócio e veja como as taxas escolhidas mudam o cenário.
               </p>
             </div>
-            <PotentialSimulator />
+            <DeferredRender className="simulator-placeholder">
+              <Suspense fallback={null}>
+                <PotentialSimulator />
+              </Suspense>
+            </DeferredRender>
           </div>
         </section>
 
@@ -858,12 +598,14 @@ function App() {
           </div>
         </div>
       </footer>
-      <Suspense fallback={null}>
-        <CookieConsent
-          forceOpen={cookiePreferencesOpen}
-          onClose={() => setCookiePreferencesOpen(false)}
-        />
-      </Suspense>
+      {(cookieConsentNeedsDecision || cookiePreferencesOpen) && (
+        <Suspense fallback={null}>
+          <CookieConsent
+            forceOpen={cookiePreferencesOpen}
+            onClose={() => setCookiePreferencesOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
