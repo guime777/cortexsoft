@@ -1967,14 +1967,10 @@ input:focus-visible {
 .footer-links > span,
 .footer-contact > span:first-child {
   margin-bottom: 5px;
-  color: #68788c;
+  color: #748194;
   font-size: 8px;
   font-weight: 650;
   letter-spacing: 0.12em;
-}
-
-.footer-links > span:first-child {
-  color: #748194;
 }
 
 .footer-links a,

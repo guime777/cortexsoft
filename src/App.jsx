@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowRight,
@@ -9,8 +9,9 @@ import {
   MessageCircle,
   Zap,
 } from 'lucide-react';
-import CookieConsent from './CookieConsent.jsx';
 import './App.css';
+
+const CookieConsent = lazy(() => import('./CookieConsent.jsx'));
 
 const WHATSAPP_NUMBER = '5561995568526';
 const CONTACT_MESSAGES = {
@@ -511,7 +512,16 @@ function App() {
       <header className="site-header">
         <div className="site-header__main container">
           <a className="brand" href="#inicio" aria-label="Cortex Soft, início">
-            <img src="/logo-cortex-mark.png" alt="" width="96" height="116" fetchPriority="high" />
+            <picture>
+              <source srcSet="/logo-cortex-mark.webp" type="image/webp" />
+              <img
+                src="/logo-cortex-mark.png"
+                alt=""
+                width="96"
+                height="116"
+                fetchPriority="high"
+              />
+            </picture>
             <span>cortex<span className="brand__accent">soft</span></span>
           </a>
 
@@ -848,10 +858,12 @@ function App() {
           </div>
         </div>
       </footer>
-      <CookieConsent
-        forceOpen={cookiePreferencesOpen}
-        onClose={() => setCookiePreferencesOpen(false)}
-      />
+      <Suspense fallback={null}>
+        <CookieConsent
+          forceOpen={cookiePreferencesOpen}
+          onClose={() => setCookiePreferencesOpen(false)}
+        />
+      </Suspense>
     </div>
   );
 }
