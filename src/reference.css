@@ -878,3 +878,8 @@
 .rodape-legal{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
 .rodape-legal a,.rodape-legal button{color:var(--corpo);font-size:14px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
 .rodape-legal a:hover,.rodape-legal button:hover{color:var(--lima)}
+
+  /* simulador: valor digitavel ao lado do slider */
+  .controle .sim-digitavel{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--lima)}
+  .controle .sim-num-input{width:84px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:8px;color:#fff;font:inherit;font-weight:700;padding:4px 8px;text-align:right}
+  .controle .sim-num-input:focus{outline:2px solid var(--lima);outline-offset:1px;border-color:transparent}

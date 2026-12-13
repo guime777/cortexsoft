@@ -503,17 +503,33 @@ export function initReference() {
      recuperadas vira um atendimento pago no valor medio informado. */
   var sA = document.getElementById("simAtend"), sM = document.getElementById("simMin"),
       sT = document.getElementById("simTicket");
-  var oA = document.getElementById("outAtend"), oM = document.getElementById("outMin"),
-      oT = document.getElementById("outTicket");
+  var nA = document.getElementById("numAtend"), nM = document.getElementById("numMin"),
+      nT = document.getElementById("numTicket");
   var elValor = document.getElementById("simValor"), elAno = document.getElementById("simAno"),
       elHoras = document.getElementById("simHoras"), elTexto = document.getElementById("simTexto");
   function fmtReal(v){ return "R$ " + Math.round(v).toLocaleString("pt-BR"); }
   var valorAtual = 2340, tweenSim = null;
-  function calcula(){
-    var a = +sA.value, m = +sM.value, t = +sT.value;
-    oA.textContent = a.toLocaleString("pt-BR");
-    oM.textContent = m + " min";
-    oT.textContent = fmtReal(t);
+  function valorDigitado(campo, slider, min, max, origem){
+    /* quem disparou o evento manda: arrastando o slider, vale o slider;
+       digitando, vale o campo digitavel */
+    var v = origem === slider ? +slider.value
+      : campo && campo.value !== "" ? +campo.value : +slider.value;
+    if (isNaN(v)) v = +slider.value;
+    return Math.min(max, Math.max(min, v));
+  }
+  function calcula(origem){
+    var a = valorDigitado(nA, sA, 0, 20000, origem),
+        m = valorDigitado(nM, sM, 1, 120, origem),
+        t = valorDigitado(nT, sT, 0, 5000, origem);
+    /* slider acompanha o valor digitado (travando no limite dele) e
+       o campo digitavel acompanha o slider, sem apagar o que a
+       pessoa esta digitando */
+    sA.value = Math.min(+sA.max, Math.max(+sA.min, a));
+    sM.value = Math.min(+sM.max, Math.max(+sM.min, m));
+    sT.value = Math.min(+sT.max, Math.max(+sT.min, t));
+    if (nA && origem !== nA) nA.value = a;
+    if (nM && origem !== nM) nM.value = m;
+    if (nT && origem !== nT) nT.value = t;
     var horas = a * m / 60;
     var valor = horas * t / 4;
     var dias = Math.max(1, Math.round(horas / 8));
@@ -531,7 +547,11 @@ export function initReference() {
     })(performance.now());
   }
   if (sA && sM && sT) {
-    [sA, sM, sT].forEach(function(s){ s.addEventListener("input", calcula); });
+    [sA, sM, sT, nA, nM, nT].forEach(function(campo){
+      if (!campo) return;
+      campo.addEventListener("input", function(){ calcula(campo); });
+      campo.addEventListener("change", function(){ calcula(); });
+    });
     calcula();
   }
 
