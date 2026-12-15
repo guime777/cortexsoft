@@ -80,8 +80,8 @@ export function initReference() {
           }
         }
         dx = p.x - mouse.x; dy = p.y - mouse.y; d2 = dx * dx + dy * dy;
-        if (d2 < 25600) {
-          ctx.strokeStyle = "rgba(103,232,249," + (0.38 * (1 - d2 / 25600)).toFixed(3) + ")";
+        if (d2 < 40000) {
+          ctx.strokeStyle = "rgba(103,232,249," + (0.42 * (1 - d2 / 40000)).toFixed(3) + ")";
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
         ctx.fillStyle = p.ambar ? "rgba(165,243,252,.95)" : "rgba(103,232,249,.75)";
@@ -95,10 +95,11 @@ export function initReference() {
     }
     dimensiona();
     window.addEventListener("resize", dimensiona);
-    secao.addEventListener("pointermove", function(e){
+    /* escuta na janela: elementos sobre o hero nao bloqueiam o mouse */
+    window.addEventListener("pointermove", function(e){
       var r = secao.getBoundingClientRect();
       mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-    });
+    }, { passive: true });
     secao.addEventListener("pointerleave", function(){ mouse.x = -9999; mouse.y = -9999; });
     secao.addEventListener("pointercancel", function(){ mouse.x = -9999; mouse.y = -9999; });
     {
@@ -517,6 +518,12 @@ export function initReference() {
     if (isNaN(v)) v = +slider.value;
     return Math.min(max, Math.max(min, v));
   }
+  function pintaSlider(slider){
+    if (!slider) return;
+    var min = +slider.min || 0, max = +slider.max || 100;
+    var pct = Math.min(100, Math.max(0, ((+slider.value - min) / (max - min)) * 100));
+    slider.style.setProperty("--preenchido", pct + "%");
+  }
   function calcula(origem){
     var a = valorDigitado(nA, sA, 0, 20000, origem),
         m = valorDigitado(nM, sM, 1, 120, origem),
@@ -530,6 +537,7 @@ export function initReference() {
     if (nA && origem !== nA) nA.value = a;
     if (nM && origem !== nM) nM.value = m;
     if (nT && origem !== nT) nT.value = t;
+    pintaSlider(sA); pintaSlider(sM); pintaSlider(sT);
     var horas = a * m / 60;
     var valor = horas * t / 4;
     var dias = Math.max(1, Math.round(horas / 8));
