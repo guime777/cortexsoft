@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = '5561995568526';
+const WHATSAPP_NUMBER = '5561999949284';
 
 function buildWhatsAppUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
