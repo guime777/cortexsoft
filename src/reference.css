@@ -38,6 +38,9 @@
   ::selection{background:var(--vivo);color:var(--floresta)}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:8px}
+  /* foco: o anel ciano abre suave (so outline; nao toca em elementos que ja tem animacao propria) */
+  :focus-visible:not(.cta-fixo){animation:focoAbre .2s ease-out}
+  @keyframes focoAbre{from{outline-color:transparent;outline-offset:0}to{outline-color:var(--ambar);outline-offset:3px}}
   h1,h2,h3{margin:0;line-height:.98;letter-spacing:-.035em;font-weight:850}
   p{margin:0}
   .wrap{width:min(1200px,calc(100% - var(--gutter)*2));margin-inline:auto}
@@ -458,7 +461,8 @@
   .bp-secao h4{margin:0 0 18px;font-size:22px;letter-spacing:-.025em}
   .bp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   @media(max-width:560px){.bp-cards{grid-template-columns:1fr}}
-  .bp-card{background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:20px}
+  .bp-card{background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:20px;transition:translate .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .bp-card:hover{translate:0 -3px;border-color:rgba(34,211,238,.55);box-shadow:0 10px 24px -14px rgba(34,211,238,.4)}
   .bp-card b{display:block;font-size:15.5px}
   .bp-card p{font-size:13.5px;color:var(--corpo);margin-top:6px;line-height:1.5}
   .bp-card .preco{margin-top:12px;font-weight:850;color:var(--verde);font-size:14px}
@@ -614,6 +618,20 @@
   /* reveal ao rolar (conteúdo nasce visível; anima ao entrar) */
   .js .reveal.in{animation:revela .9s cubic-bezier(.19,1,.22,1) both}
   @keyframes revela{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+  /* entrada escalonada so quando os itens aparecem lado a lado */
+  @media(min-width:860px){
+    .js .numero.reveal.in:nth-child(2){animation-delay:.08s}
+    .js .numero.reveal.in:nth-child(3){animation-delay:.16s}
+    .js .numero.reveal.in:nth-child(4){animation-delay:.24s}
+  }
+  @media(min-width:920px){
+    .js .passo.reveal.in:nth-child(3){animation-delay:.08s}
+    .js .passo.reveal.in:nth-child(4){animation-delay:.16s}
+    .js .passo.reveal.in:nth-child(5){animation-delay:.24s}
+  }
+  /* simulador: numeros secundarios piscam de leve ao atualizar */
+  .atualiza{animation:atualiza .22s ease-out}
+  @keyframes atualiza{from{opacity:.45}to{opacity:1}}
 
   /* CTA fixo mobile */
   .cta-fixo{display:none}
@@ -845,9 +863,9 @@
       linear-gradient(180deg,rgba(148,184,220,.06),rgba(148,184,220,.02));
     border:1px solid rgba(148,184,220,.18);
     transform-style:preserve-3d;touch-action:pan-y;-webkit-tap-highlight-color:transparent;
-    transition:border-color .25s ease;
+    transition:border-color .25s ease,box-shadow .25s ease;
   }
-  .solucao:hover{border-color:rgba(103,232,249,.5)}
+  .solucao:hover{border-color:rgba(103,232,249,.5);box-shadow:0 0 0 1px rgba(34,211,238,.14),0 14px 38px -14px rgba(34,211,238,.28)}
   .solucao-cabeca{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
   .solucao-icone{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(34,211,238,.13);border:1px solid rgba(103,232,249,.28)}
   .solucao-n{font-size:13px;font-weight:900;letter-spacing:.1em;color:var(--lima)}

@@ -509,7 +509,7 @@ export function initReference() {
   var elValor = document.getElementById("simValor"), elAno = document.getElementById("simAno"),
       elHoras = document.getElementById("simHoras"), elTexto = document.getElementById("simTexto");
   function fmtReal(v){ return "R$ " + Math.round(v).toLocaleString("pt-BR"); }
-  var valorAtual = 2340, tweenSim = null;
+  var valorAtual = 2340, tweenSim = null, simPronto = false;
   function valorDigitado(campo, slider, min, max, origem){
     /* quem disparou o evento manda: arrastando o slider, vale o slider;
        digitando, vale o campo digitavel */
@@ -541,8 +541,15 @@ export function initReference() {
     var horas = a * m / 60;
     var valor = horas * t / 4;
     var dias = Math.max(1, Math.round(horas / 8));
-    elAno.textContent = fmtReal(valor * 12);
-    elHoras.textContent = Math.round(horas).toLocaleString("pt-BR") + " h";
+    var novoAno = fmtReal(valor * 12), novasHoras = Math.round(horas).toLocaleString("pt-BR") + " h";
+    if (simPronto && (elAno.textContent !== novoAno || elHoras.textContent !== novasHoras)) {
+      [elAno, elHoras].forEach(function(el){
+        el.classList.remove("atualiza"); void el.offsetWidth; el.classList.add("atualiza");
+      });
+    }
+    simPronto = true;
+    elAno.textContent = novoAno;
+    elHoras.textContent = novasHoras;
     elTexto.innerHTML = "São quase <b>" + dias + (dias === 1 ? " dia inteiro" : " dias inteiros") +
       "</b> por mês só respondendo mensagem — tempo que pode virar atendimento vendido.";
     var de = valorAtual, inicio = null;
