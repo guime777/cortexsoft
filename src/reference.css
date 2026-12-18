@@ -750,9 +750,9 @@
   .sim-secundario b{color:var(--lima);font-weight:850}
 
   /* ---------- ajustes do sócio: hero protagonista, soluções, logo, toque ---------- */
-  /* logo nova (cérebro ciano em fundo preto): screen some com o preto */
+  /* logo nova (cérebro ciano): PNG com fundo transparente, sem blend */
   .marca{align-items:center;gap:11px}
-  .logo-img{display:block;height:42px;width:auto;mix-blend-mode:screen;flex:none}
+  .logo-img{display:block;height:42px;width:auto;flex:none}
   .marca-rodape{font-size:25px}
   .marca-rodape .logo-img{height:74px}
   .topo-in{padding:8px 12px 8px 18px;backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
