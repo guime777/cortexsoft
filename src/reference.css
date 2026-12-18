@@ -546,19 +546,11 @@
   .passo h3{font-size:23px;letter-spacing:-.025em}
   .passo p{margin-top:11px;color:var(--corpo);font-size:15.5px;max-width:24em;line-height:1.6}
 
-  /* ---------- quem somos ---------- */
-  .quem{padding:var(--secao) 0;background:linear-gradient(180deg,var(--menta) 0%,#0A101D 100%);overflow:hidden}
-  .quem-grid{display:grid;gap:var(--gap-col);align-items:start;position:relative;z-index:2}
-  @media(min-width:1020px){.quem-grid{grid-template-columns:1fr 1fr}}
-  .local-card{
-    margin-top:40px;background:linear-gradient(135deg,var(--floresta-2),var(--verde));color:#E6EDF7;
-    border-radius:30px;padding:clamp(32px,4vw,44px);position:relative;overflow:hidden;box-shadow:var(--sombra);
-  }
-  .local-card::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:2px solid rgba(255,255,255,.14);right:-110px;top:-130px}
-  .local-card .cidade{font-size:clamp(38px,4.6vw,56px);font-weight:900;letter-spacing:-.04em;color:#fff;position:relative;z-index:1;line-height:1}
-  .local-card .cidade .ital{color:var(--lima)}
-  .local-card p{margin-top:16px;color:rgba(230,237,247,.85);max-width:30em;position:relative;z-index:1}
+  /* ---------- diferenciais (dentro de "como trabalhamos") ---------- */
   .diferenciais{display:grid}
+  .processo .diferenciais{margin-top:clamp(56px,7vw,76px)}
+  @media(min-width:920px){.processo .diferenciais{grid-template-columns:repeat(3,1fr);column-gap:36px}}
+  .processo .diferencial{border-bottom:1px solid var(--linha)}
   .diferencial{
     display:flex;gap:22px;align-items:flex-start;
     padding:30px 2px;border-top:1px solid var(--linha);
@@ -702,11 +694,9 @@
   .btn-branco:hover{background:#ECFEFF}
   .aba.ativa{background:var(--vivo);color:#04202B;border-color:var(--vivo)}
   .passo .bola{color:#04202B}
-  .local-card{background:linear-gradient(135deg,#0B1220,#0E3A4D)}
   .mock-foto{background:linear-gradient(165deg,#164E63 0%,#0E7490 52%,#155E75 100%)}
   .mock-foto::after{background:#05080F}
   .status.espera{background:rgba(148,184,220,.18);color:#C7D6EA}
-  .quem{background:linear-gradient(180deg,#0A101D 0%,#070C16 100%)}
 
 
   /* ---------- nitidez dos modelos 3D ----------
